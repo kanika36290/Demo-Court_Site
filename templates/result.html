@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Case Details</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 50px auto;
+            background-color: #fff;
+            padding: 30px 40px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #2980b9;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        p {
+            font-size: 18px;
+            margin: 15px 0;
+        }
+
+        strong {
+            color: #34495e;
+        }
+
+        a {
+            color: #2980b9;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            font-size: 16px;
+            background-color: #ecf0f1;
+            padding: 10px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            background-color: #d0d7de;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Case Information</h2>
+        <p><strong>Petitioner:</strong> {{ data.petitioner }}</p>
+        <p><strong>Respondent:</strong> {{ data.respondent }}</p>
+        <p><strong>Filing Date:</strong> {{ data.filing_date }}</p>
+        <p><strong>Next Hearing Date:</strong> {{ data.next_hearing_date }}</p>
+        <p><strong>Latest Order:</strong> <a href="{{ data.latest_order_link }}" target="_blank">Download PDF</a></p>
+
+        <a class="back-link" href="/">🔙 Back</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Indian Court Case Finder</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f6fa;
+            padding: 40px;
+        }
+        .container {
+            background-color: white;
+            
+            max-width: 500px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #003366;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            margin-top: 20px;
+            width: 100%;
+            background-color: #003366;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0052cc;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Search for a Court Case</h2>
+        <form method="POST" onsubmit="return validateForm()">
+            <!-- Case Type -->
+            <label for="case_type">Case Type:</label>
+            <select name="case_type" id="case_type" required>
+                <option value="">-- Select Case Type --</option>
+                <option value="C">Civil</option>
+                <option value="CR">Criminal</option>
+                <option value="WP">Writ Petition</option>
+                <option value="FA">First Appeal</option>
+                <!-- Add more types as needed -->
+            </select>
+
+            <!-- Case Number -->
+            <label for="case_number">Case Number:</label>
+            <input type="text" name="case_number" id="case_number" required pattern="\d+">
+
+            <!-- Filing Year Dropdown -->
+            <label for="filing_year">Filing Year:</label>
+            <select name="filing_year" id="filing_year" required>
+                <option value="">-- Select Year --</option>
+                <!-- Years will be filled by JS -->
+            </select>
+
+            <button type="submit">🔍 Fetch Case Details</button>
+        </form>
+    </div>
+
+    <script>
+        // Fill year dropdown
+        const yearSelect = document.getElementById("filing_year");
+        const currentYear = new Date().getFullYear();
+        for (let y = currentYear; y >= 1950; y--) {
+            const option = document.createElement("option");
+            option.value = y;
+            option.text = y;
+            yearSelect.appendChild(option);
+        }
+
+        // Validation
+        function validateForm() {
+            const caseType = document.getElementById('case_type').value;
+            const caseNumber = document.getElementById('case_number').value.trim();
+            const filingYear = document.getElementById('filing_year').value;
+
+            if (!caseType || !caseNumber || !filingYear) {
+                alert("All fields are required.");
+                return false;
+            }
+
+            if (!/^\d+$/.test(caseNumber)) {
+                alert("Case number must be a valid number.");
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+</body>
+</html>
